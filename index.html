@@ -4,7 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LinkShort - URL Shortener</title>
+<meta name="theme-color" content="#202124">
+<meta name="description" content="Shorten long URLs with Sumit LinkShort. Create simple, shareable short links.">
+
+<title>LinkShort - Sumit</title>
 
 <style>
 * {
@@ -13,196 +16,315 @@
   box-sizing: border-box;
 }
 
+:root {
+  --bg: #202124;
+  --card: #111111;
+  --input: #383838;
+  --primary: #5145cd;
+  --primary-hover: #4035b5;
+  --text: #f5f7fa;
+  --muted: #94a3b8;
+  --border: #555555;
+  --success: #22c55e;
+  --danger: #ff625b;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f4f6fb;
-  color: #172033;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
   min-height: 100vh;
 }
 
 .container {
-  max-width: 850px;
+  max-width: 1250px;
   margin: auto;
-  padding: 35px 20px;
+  padding: 35px 25px;
 }
 
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 55px;
+  margin-bottom: 65px;
 }
 
 .logo {
   font-size: 25px;
-  font-weight: bold;
-  color: #5145cd;
+  font-weight: 800;
+  color: #a99bff;
 }
 
 .logo span {
-  color: #172033;
+  color: white;
 }
 
-.tagline {
-  color: #64748b;
-  font-size: 13px;
+.domain {
+  font-size: 14px;
+  color: var(--muted);
 }
 
 .hero {
   text-align: center;
-  margin-bottom: 35px;
+  margin-bottom: 55px;
 }
 
 .hero h1 {
-  font-size: 38px;
-  margin-bottom: 12px;
+  font-size: clamp(32px, 5vw, 58px);
+  margin-bottom: 20px;
+  letter-spacing: -1px;
 }
 
 .hero p {
-  color: #64748b;
-  line-height: 1.6;
+  font-size: 20px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .card {
-  background: white;
-  padding: 30px;
-  border-radius: 16px;
-  box-shadow: 0 8px 30px rgba(0,0,0,.05);
+  background: var(--card);
+  border-radius: 22px;
+  padding: 45px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.15);
 }
 
 label {
   display: block;
-  font-weight: 600;
-  font-size: 14px;
-  margin: 18px 0 9px;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 25px 0 13px;
 }
 
 input {
   width: 100%;
-  padding: 15px;
-  border: 1px solid #dce1eb;
-  border-radius: 9px;
+  padding: 18px 20px;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  color: white;
   outline: none;
-  font-size: 15px;
+  font-size: 17px;
+  transition: .2s;
 }
 
 input:focus {
-  border-color: #6255dc;
-  box-shadow: 0 0 0 3px #6255dc18;
+  border-color: #9184ff;
+  box-shadow: 0 0 0 3px rgba(81,69,205,.2);
 }
 
-button {
-  border: none;
-  cursor: pointer;
-  border-radius: 9px;
-  padding: 15px 20px;
-  font-size: 15px;
-  font-weight: bold;
+input::placeholder {
+  color: #c0c0c0;
 }
 
 .primary {
   width: 100%;
-  margin-top: 22px;
+  background: var(--primary);
   color: white;
-  background: #5145cd;
+  padding: 19px;
+  border: none;
+  border-radius: 13px;
+  font-size: 19px;
+  font-weight: 700;
+  margin-top: 32px;
+  cursor: pointer;
+  transition: .2s;
 }
 
 .primary:hover {
-  background: #4034b5;
+  background: var(--primary-hover);
 }
 
-button:disabled {
+.primary:disabled {
   opacity: .6;
-  cursor: not-allowed;
+  cursor: wait;
+}
+
+.message {
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.5;
+  min-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.success-message {
+  color: var(--success);
+}
+
+.error-message {
+  color: var(--danger);
 }
 
 .result {
   display: none;
-  background: #f0efff;
-  border: 1px solid #d9d5ff;
-  padding: 20px;
-  border-radius: 12px;
-  margin-top: 22px;
+  background: #211d42;
+  border: 1px solid #5145cd;
+  padding: 24px;
+  border-radius: 13px;
+  margin-top: 25px;
 }
 
 .result h3 {
-  margin-bottom: 12px;
+  margin-bottom: 18px;
+  font-size: 19px;
 }
 
-.result-link {
+.result-row {
   display: flex;
-  gap: 8px;
-  align-items: center;
+  gap: 10px;
 }
 
-.result-link input {
-  background: white;
-  color: #5145cd;
+.result-row input {
+  background: #151515;
+  color: #b8aaff;
+  min-width: 0;
 }
 
 .copy-btn {
-  background: #5145cd;
+  background: var(--primary);
   color: white;
-  padding: 14px;
-}
-
-.message {
-  font-size: 14px;
-  margin-top: 15px;
-  color: #dc2626;
+  border: none;
+  border-radius: 10px;
+  padding: 0 22px;
+  cursor: pointer;
+  font-weight: bold;
 }
 
 .stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 25px;
+  gap: 22px;
+  margin-top: 30px;
 }
 
 .stat-card {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
+  background: var(--card);
+  border-radius: 18px;
+  padding: 32px 20px;
   text-align: center;
 }
 
 .stat-card h2 {
-  color: #5145cd;
-  font-size: 29px;
-  margin-bottom: 6px;
+  font-size: 40px;
+  color: #b49aff;
+  margin-bottom: 10px;
 }
 
 .stat-card p {
-  color: #64748b;
-  font-size: 13px;
+  color: var(--muted);
+  font-size: 17px;
 }
 
 footer {
   text-align: center;
-  color: #94a3b8;
-  font-size: 13px;
-  margin-top: 55px;
+  margin-top: 75px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
 }
 
-@media(max-width: 550px) {
-  .hero h1 {
-    font-size: 29px;
-  }
+footer a {
+  color: #b49aff;
+  text-decoration: none;
+}
 
-  .card {
-    padding: 20px;
+.redirect-screen {
+  max-width: 550px;
+  margin: 120px auto;
+  padding: 30px;
+  text-align: center;
+}
+
+.redirect-screen h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.redirect-screen p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #444;
+  border-top-color: #8879ff;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 25px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.continue-btn {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  text-decoration: none;
+  padding: 14px 25px;
+  border-radius: 10px;
+  margin-top: 22px;
+}
+
+@media(max-width:650px) {
+  .container {
+    padding: 25px 16px;
   }
 
   header {
-    margin-bottom: 40px;
+    margin-bottom: 50px;
   }
 
-  .result-link {
+  .hero {
+    margin-bottom: 35px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .card {
+    padding: 23px 18px;
+  }
+
+  label {
+    font-size: 16px;
+  }
+
+  input {
+    font-size: 15px;
+    padding: 16px;
+  }
+
+  .stats {
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 25px 10px;
+  }
+
+  .stat-card h2 {
+    font-size: 30px;
+  }
+
+  .stat-card p {
+    font-size: 13px;
+  }
+
+  .result-row {
     flex-direction: column;
   }
 
   .copy-btn {
-    width: 100%;
+    padding: 15px;
+  }
+
+  footer {
+    margin-top: 50px;
   }
 }
 </style>
@@ -210,110 +332,160 @@ footer {
 
 <body>
 
-<div class="container">
+<div class="container" id="app">
 
   <header>
     <div class="logo">Link<span>Short.</span></div>
-    <div class="tagline">Simple URL Shortener</div>
+    <div class="domain">url.sumitaidev.com</div>
   </header>
 
-  <section class="hero">
-    <h1>Shorten Your Links</h1>
-    <p>
-      Make long URLs short, simple and easy to share.
-    </p>
-  </section>
+  <main>
 
-  <main class="card">
+    <section class="hero">
+      <h1>Shorten Your Links</h1>
+      <p>Make long URLs short, simple and easy to share.</p>
+    </section>
 
-    <label for="longUrl">Paste your long URL</label>
-    <input
-      type="url"
-      id="longUrl"
-      placeholder="https://example.com/your-long-url"
-    >
+    <section class="card">
 
-    <label for="customAlias">Custom alias (optional)</label>
-    <input
-      type="text"
-      id="customAlias"
-      placeholder="my-custom-link"
-      maxlength="30"
-    >
+      <form id="shortenForm">
 
-    <button class="primary" id="shortenBtn" onclick="shortenURL()">
-      Shorten URL
-    </button>
+        <label for="longUrl">Paste your long URL</label>
 
-    <div class="message" id="message"></div>
+        <input
+          type="url"
+          id="longUrl"
+          placeholder="https://example.com/your-long-url"
+          autocomplete="url"
+          required
+        >
 
-    <div class="result" id="result">
-      <h3>Your short link is ready!</h3>
+        <label for="customAlias">Custom alias (optional)</label>
 
-      <div class="result-link">
-        <input type="text" id="shortUrl" readonly>
-        <button class="copy-btn" onclick="copyURL()">Copy</button>
+        <input
+          type="text"
+          id="customAlias"
+          placeholder="my-custom-link"
+          maxlength="30"
+          autocomplete="off"
+        >
+
+        <button class="primary" id="shortenBtn" type="submit">
+          Shorten URL
+        </button>
+
+      </form>
+
+      <div class="message" id="message" aria-live="polite"></div>
+
+      <div class="result" id="result">
+
+        <h3>Your short link is ready!</h3>
+
+        <div class="result-row">
+          <input type="text" id="shortUrl" readonly>
+          <button class="copy-btn" id="copyBtn" type="button">
+            Copy
+          </button>
+        </div>
+
       </div>
-    </div>
+
+    </section>
+
+    <section class="stats">
+
+      <div class="stat-card">
+        <h2 id="totalLinks">--</h2>
+        <p>Total Links Created</p>
+      </div>
+
+      <div class="stat-card">
+        <h2 id="totalClicks">--</h2>
+        <p>Total Clicks</p>
+      </div>
+
+    </section>
 
   </main>
 
-  <section class="stats">
-    <div class="stat-card">
-      <h2 id="totalLinks">--</h2>
-      <p>Total Links Created</p>
-    </div>
-
-    <div class="stat-card">
-      <h2 id="totalClicks">--</h2>
-      <p>Total Clicks</p>
-    </div>
-  </section>
-
   <footer>
-    <p>© 2026 LinkShort. Built with Google Apps Script.</p>
+    <p>© <span id="year"></span> LinkShort.</p>
+    <p>Built with GitHub, Google Sheets and Apps Script.</p>
+    <p>Created by <a href="https://sumitaidev.com">Sumit</a></p>
   </footer>
 
 </div>
 
+
 <script>
 
-// =====================================
-// CONFIGURATION
-// =====================================
+/* =========================================
+   CONFIGURATION
+========================================= */
 
-// Replace this with your deployed Apps Script URL
-const API_URL = "https://script.google.com/macros/s/AKfycbyuY4Vr5UTt-Yh-P-GZZqnrpsgvboWHEg-M69kR2wmzkppHcQY7fNjAGoqGAWPhfh_l/exec";
+// IMPORTANT: Paste your deployed Apps Script URL here.
+
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbyuY4Vr5UTt-Yh-P-GZZqnrpsgvboWHEg-M69kR2wmzkppHcQY7fNjAGoqGAWPhfh_l/exec";
 
 
-// =====================================
-// JSONP API REQUEST
-// =====================================
+/* =========================================
+   ELEMENTS
+========================================= */
+
+const app = document.getElementById("app");
+
+const form = document.getElementById("shortenForm");
+
+const message = document.getElementById("message");
+
+const resultBox = document.getElementById("result");
+
+const shortenBtn = document.getElementById("shortenBtn");
+
+
+/* =========================================
+   API REQUEST USING JSONP
+========================================= */
 
 function apiRequest(params) {
 
   return new Promise((resolve, reject) => {
 
     const callbackName =
-      "jsonpCallback_" + Date.now() + "_" +
-      Math.floor(Math.random() * 100000);
+      "linkCallback_" +
+      Date.now() +
+      "_" +
+      Math.floor(Math.random() * 1000000);
 
     const script = document.createElement("script");
 
-    const timeout = setTimeout(() => {
-      cleanup();
-      reject(new Error("Request timed out. Please try again."));
-    }, 20000);
+    let completed = false;
 
-    function cleanup() {
+    const timeout = setTimeout(() => {
+      finish();
+      reject(new Error("Server timeout. Please try again."));
+    }, 25000);
+
+    function finish() {
+      if (completed) return;
+
+      completed = true;
+
       clearTimeout(timeout);
+
       delete window[callbackName];
+
       script.remove();
     }
 
     window[callbackName] = function(data) {
-      cleanup();
+
+      finish();
+
       resolve(data);
+
     };
 
     const query = new URLSearchParams({
@@ -324,62 +496,93 @@ function apiRequest(params) {
     script.src = API_URL + "?" + query.toString();
 
     script.onerror = function() {
-      cleanup();
-      reject(new Error("Unable to connect to the server."));
+
+      finish();
+
+      reject(
+        new Error("Unable to connect to the server.")
+      );
+
     };
 
     document.body.appendChild(script);
 
   });
+
 }
 
 
-// =====================================
-// SHORTEN URL
-// =====================================
+/* =========================================
+   SHOW MESSAGE
+========================================= */
 
-async function shortenURL() {
+function showMessage(text, type) {
 
-  const urlInput = document.getElementById("longUrl");
-  const aliasInput = document.getElementById("customAlias");
+  message.textContent = text;
 
-  const button = document.getElementById("shortenBtn");
-  const message = document.getElementById("message");
-  const result = document.getElementById("result");
+  message.className = "message " +
+    (type === "success"
+      ? "success-message"
+      : "error-message");
 
-  const url = urlInput.value.trim();
-  const alias = aliasInput.value.trim();
+}
+
+
+/* =========================================
+   CREATE SHORT URL
+========================================= */
+
+form.addEventListener("submit", async function(event) {
+
+  event.preventDefault();
+
+  const url = document
+    .getElementById("longUrl")
+    .value.trim();
+
+  const alias = document
+    .getElementById("customAlias")
+    .value.trim();
+
+  resultBox.style.display = "none";
 
   message.textContent = "";
-  result.style.display = "none";
 
-  if (!url) {
-    message.textContent = "Please enter a URL.";
-    return;
-  }
+  let parsedURL;
 
   try {
-    const parsedURL = new URL(url);
+
+    parsedURL = new URL(url);
 
     if (!["http:", "https:"].includes(parsedURL.protocol)) {
       throw new Error("Only HTTP and HTTPS URLs are allowed.");
     }
 
   } catch (error) {
-    message.textContent = error.message === "Only HTTP and HTTPS URLs are allowed."
-      ? error.message
-      : "Please enter a valid URL starting with https:// or http://";
+
+    showMessage(
+      error.message || "Please enter a valid URL.",
+      "error"
+    );
+
     return;
+
   }
 
   if (alias && !/^[a-zA-Z0-9_-]{3,30}$/.test(alias)) {
-    message.textContent =
-      "Alias must be 3-30 characters using letters, numbers, - or _.";
+
+    showMessage(
+      "Alias must be 3-30 characters.",
+      "error"
+    );
+
     return;
+
   }
 
-  button.disabled = true;
-  button.textContent = "Creating...";
+  shortenBtn.disabled = true;
+
+  shortenBtn.textContent = "Creating...";
 
   try {
 
@@ -396,63 +599,73 @@ async function shortenURL() {
     document.getElementById("shortUrl").value =
       response.shortURL;
 
-    result.style.display = "block";
+    resultBox.style.display = "block";
 
-    message.style.color = "#15803d";
-    message.textContent = response.message;
+    showMessage(
+      "Your short URL has been created successfully!",
+      "success"
+    );
 
-    urlInput.value = "";
-    aliasInput.value = "";
+    form.reset();
 
     loadStats();
 
   } catch (error) {
 
-    message.style.color = "#dc2626";
-    message.textContent = error.message;
+    showMessage(error.message, "error");
 
   } finally {
 
-    button.disabled = false;
-    button.textContent = "Shorten URL";
+    shortenBtn.disabled = false;
+
+    shortenBtn.textContent = "Shorten URL";
 
   }
-}
+
+});
 
 
-// =====================================
-// COPY SHORT URL
-// =====================================
+/* =========================================
+   COPY SHORT URL
+========================================= */
 
-async function copyURL() {
-
-  const shortURL =
-    document.getElementById("shortUrl").value;
-
-  try {
-
-    await navigator.clipboard.writeText(shortURL);
-
-    const button = document.querySelector(".copy-btn");
-    button.textContent = "Copied!";
-
-    setTimeout(() => {
-      button.textContent = "Copy";
-    }, 2000);
-
-  } catch (error) {
+document.getElementById("copyBtn").addEventListener(
+  "click",
+  async function() {
 
     const input = document.getElementById("shortUrl");
-    input.select();
-    document.execCommand("copy");
+
+    try {
+
+      await navigator.clipboard.writeText(input.value);
+
+      this.textContent = "Copied!";
+
+      setTimeout(() => {
+        this.textContent = "Copy";
+      }, 2000);
+
+    } catch (error) {
+
+      input.select();
+
+      document.execCommand("copy");
+
+      this.textContent = "Copied!";
+
+      setTimeout(() => {
+        this.textContent = "Copy";
+      }, 2000);
+
+    }
 
   }
-}
+);
 
 
-// =====================================
-// LOAD DASHBOARD STATISTICS
-// =====================================
+/* =========================================
+   DASHBOARD STATISTICS
+========================================= */
 
 async function loadStats() {
 
@@ -465,10 +678,10 @@ async function loadStats() {
     if (response.success) {
 
       document.getElementById("totalLinks").textContent =
-        response.totalLinks;
+        Number(response.totalLinks).toLocaleString();
 
       document.getElementById("totalClicks").textContent =
-        response.totalClicks;
+        Number(response.totalClicks).toLocaleString();
 
     }
 
@@ -477,11 +690,117 @@ async function loadStats() {
     console.error("Statistics error:", error);
 
   }
+
 }
 
 
-// Load statistics on page start
-loadStats();
+/* =========================================
+   HANDLE SHORT LINK REDIRECT
+========================================= */
+
+async function handleShortLink() {
+
+  const params = new URLSearchParams(
+    window.location.search
+  );
+
+  const id = params.get("id");
+
+  if (!id) return;
+
+  // Prevent arbitrary long IDs
+  if (!/^[a-zA-Z0-9_-]{3,30}$/.test(id)) {
+    showRedirectError("Invalid short link.");
+    return;
+  }
+
+  // Replace the page content with redirect screen
+  app.innerHTML = `
+    <div class="redirect-screen">
+
+      <div class="spinner"></div>
+
+      <h2>Redirecting...</h2>
+
+      <p>Finding your destination. Please wait.</p>
+
+    </div>
+  `;
+
+  try {
+
+    const response = await apiRequest({
+      action: "resolve",
+      id: id
+    });
+
+    if (!response.success) {
+      throw new Error(response.message);
+    }
+
+    const destination = new URL(response.originalURL);
+
+    if (!["http:", "https:"].includes(destination.protocol)) {
+      throw new Error("Invalid destination URL.");
+    }
+
+    // Navigate the TOP-LEVEL browser window
+    window.location.replace(destination.href);
+
+  } catch (error) {
+
+    showRedirectError(error.message);
+
+  }
+
+}
+
+
+/* =========================================
+   REDIRECT ERROR
+========================================= */
+
+function showRedirectError(errorText) {
+
+  app.innerHTML = `
+    <div class="redirect-screen">
+
+      <h2>Link Not Found</h2>
+
+      <p id="redirectError"></p>
+
+      <a class="continue-btn" href="/">
+        Go to Homepage
+      </a>
+
+    </div>
+  `;
+
+  document.getElementById("redirectError").textContent =
+    errorText;
+
+}
+
+
+/* =========================================
+   INITIALIZATION
+========================================= */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// Short-link visitors should resolve first.
+// Normal homepage visitors see the dashboard.
+
+if (new URLSearchParams(window.location.search).has("id")) {
+
+  handleShortLink();
+
+} else {
+
+  loadStats();
+
+}
 
 </script>
 
